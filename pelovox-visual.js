@@ -32022,7 +32022,7 @@ if (typeof Math.imul === 'undefined') {
   function _get_ranges__h27mrv($this) {
     return $this.ranges_1;
   }
-  function CastStage(libraryJson, performanceJson, instructorId, rosterKey, day, capArgb, braArgb, hybrid) {
+  function CastStage(libraryJson, performanceJson, instructorId, rosterKey, day, capArgb, braArgb, hybrid, maxRiders) {
     this.lib_1 = Companion_getInstance_29().parse_pc1q8p_k$(libraryJson);
     var tmp = this;
     // Inline function 'kotlin.let' call
@@ -32097,7 +32097,7 @@ if (typeof Math.imul === 'undefined') {
       tmp_5 = tmp_8;
     }
     tmp_4.perf_1 = tmp_5;
-    this.roster_1 = StudioCast_getInstance().roster_p9do0b_k$(StudioCast_getInstance().seedFor_inlgok_k$(rosterKey, numberToLong(day)), 6);
+    this.roster_1 = maxRiders <= 0 ? emptyList() : StudioCast_getInstance().roster_p9do0b_k$(StudioCast_getInstance().seedFor_inlgok_k$(rosterKey, numberToLong(day)), maxRiders);
     this.riders_1 = this.roster_1.isEmpty_y1axqb_k$() ? null : new StudioRiders(this.roster_1);
     var tmp_10 = this;
     // Inline function 'kotlin.also' call

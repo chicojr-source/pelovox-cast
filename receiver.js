@@ -39,7 +39,7 @@ function build(perfJson) {
   const s = setup;
   try {
     stage = new core.CastStage(window.PELOVOX_LIBRARY, perfJson, s.instructor || "tucker", s.rosterKey || "cast", s.day || 0,
-      s.cap | 0, s.bra | 0, s.hybrid !== false);
+      s.cap | 0, s.bra | 0, s.hybrid !== false, s.riders == null ? 6 : s.riders | 0);
   } catch (e) { $("waitMsg").textContent = "Studio could not start: " + e; return; }
   $("title").textContent = s.title || "";
   timeline(s.intervals || []);
